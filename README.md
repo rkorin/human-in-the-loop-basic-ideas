@@ -82,6 +82,8 @@ The workflow forms a small human-in-the-loop loop: user annotations generate tra
 
 Tracing sequence in the editor:
 
+![Editor Overview](assets/readme/editor-overview.png)
+
 Step 1. Start the contour with the first line segments.
 
 ![Tracing step 1](assets/readme/trace-step-1.png)
@@ -106,9 +108,9 @@ The same workflow exports `rgb / target / ignore` triplets, slices them into tra
 
 Train
 
-![Training and slicing](assets/readme/train-1.png)
+![Training](assets/readme/train-1.png)
 
-![Training and slicing](assets/readme/train-2.png)
+![Training](assets/readme/train-2.png)
 
 ## Repository Structure
 
