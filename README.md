@@ -98,13 +98,7 @@ Step 3. Refine the contour while the editor keeps ranking the next likely contin
 
 Step 4. Finish the tracing pass with fewer manual search steps.
 
-![Tracing step 4](assets/readme/trace-step-4.png)
-
-Export and retraining flow:
-
-The same workflow exports `rgb / target / ignore` triplets, slices them into training crops, and retrains the local U-Net.
-
-![Training and slicing](assets/readme/training-slicing.png)
+![Tracing step 4](assets/readme/trace-step-4.png) 
 
 Train
 
