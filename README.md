@@ -104,6 +104,12 @@ The same workflow exports `rgb / target / ignore` triplets, slices them into tra
 
 ![Training and slicing](assets/readme/training-slicing.png)
 
+Train
+
+![Training and slicing](assets/readme/train-1.png)
+
+![Training and slicing](assets/readme/train-2.png)
+
 ## Repository Structure
 
 ```text

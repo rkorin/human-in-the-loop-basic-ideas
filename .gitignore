@@ -28,3 +28,5 @@ solar-data-temp/
 # Environment files
 .env
 .env.*
+solar-data-temp-mini/
+

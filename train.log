@@ -1,0 +1,129 @@
+Starting export + retrain with preset=small
+Slicer settings: slide_size=512 slice_step=256 no_yes_ratio=10 train_percent=90 separate_test=True
+  Exporting 15 train images and 2 test images...
+  [train] 1/15 rgb_62916ecac5e0cc7fc3fa78baff4456016c29ef86ef798ccbe60c8864de68a91a.tif
+  [train] 2/15 rgb_68433a45ea78265803ce256cfba5fc372716a5e2ec7d0376259882c228fe03e9.tif
+  [train] 3/15 rgb_62225a4376e572412500b7e74aa2b00bd422992d484b0107cb078b5c3a60274e.tif
+  [train] 4/15 rgb_285ab7d115c5774ad312f7460a410a1538b52614032d9127420b57068a17e8f4.tif
+  [train] 5/15 rgb_292fec7889ec2b82a316d7561cfd671ab0c9ead1f3eca7ba1dfde887160c9011.tif
+  [train] 6/15 rgb_290f28e02d78a9dd48da7a2653050d5ad1120c517be0c28234511adf0d2771c3.tif
+  [train] 7/15 rgb_286ee6c964ef4f444fc64d89f1678b0669d932fe0585d26bde5a37c06dae59c8.tif
+  [train] 8/15 rgb_267e5c033d4c4d6379a57109f4981cdb3dbfd522a40013a57467516b8c897d7b.tif
+  [train] 9/15 rgb_079180b1dc07e42843e712aefb0310be7d847afa4e6abb975159369f96cbcafe.tif
+  [train] 10/15 rgb_66939cb2569e516c1e326eb3b3c32df1498ddb11e7e4a067b661fb52934c033d.tif
+  [train] 11/15 rgb_279b2eb1d9cb30cf8823ce77e1a4b5ac3c5d2121e17af53a81db218135719f81.tif
+  [train] 12/15 rgb_266f7d37985bfadaa79d485d77545b2794b4a955e70e1c16f5e50809ed899f15.tif
+  [train] 13/15 rgb_277dead56f50739316c9bf0a53eeb704ae29daa75c0017836006bd869ac07e2e.tif
+  [train] 14/15 rgb_65901e87df2156cd25cdf18429cb8bcad74dff9cb41d49f927e6bc64b85c49ca.tif
+  [train] 15/15 rgb_264e5f0a7e68f24e6794b2c0adce1fd4109d7f9bfa06b7db75419f938481736c.tif
+  [test] 1/2 rgb_64988ba0bce4c5c48898e246f7e47ad12c3ec7edab9c86689a174ca01f21b13c.tif
+  [test] 2/2 rgb_288a60ab964f211d7d7d825978a9dba2b4f75c54e184b237990aad9f9ab6784e.tif
+Export complete. triplets=561 skipped=272 duplicates=0 manifest=unet_export_manifest.json
+  Loaded triplet file lists: train=499 test=62
+[1/24] Loading triplets...
+  Scanning supervision masks for train+val split: 499 triplets
+  Loading triplets... Scanning masks 1/499 (YES=2972 NO=29720)
+[1/24] Loading triplets... Scanning masks 1/499 (YES=2972 NO=29720)
+  Loading triplets... Scanning masks 25/499 (YES=40201 NO=402010)
+[1/24] Loading triplets... Scanning masks 25/499 (YES=40201 NO=402010)
+  Loading triplets... Scanning masks 50/499 (YES=77394 NO=773940)
+[1/24] Loading triplets... Scanning masks 50/499 (YES=77394 NO=773940)
+  Loading triplets... Scanning masks 75/499 (YES=122982 NO=1229820)
+[1/24] Loading triplets... Scanning masks 75/499 (YES=122982 NO=1229820)
+  Loading triplets... Scanning masks 100/499 (YES=177848 NO=1778480)
+[1/24] Loading triplets... Scanning masks 100/499 (YES=177848 NO=1778480)
+  Loading triplets... Scanning masks 125/499 (YES=218548 NO=2185480)
+[1/24] Loading triplets... Scanning masks 125/499 (YES=218548 NO=2185480)
+  Loading triplets... Scanning masks 150/499 (YES=264401 NO=2644010)
+[1/24] Loading triplets... Scanning masks 150/499 (YES=264401 NO=2644010)
+  Loading triplets... Scanning masks 175/499 (YES=304864 NO=3048640)
+[1/24] Loading triplets... Scanning masks 175/499 (YES=304864 NO=3048640)
+  Loading triplets... Scanning masks 200/499 (YES=348424 NO=3484240)
+[1/24] Loading triplets... Scanning masks 200/499 (YES=348424 NO=3484240)
+  Loading triplets... Scanning masks 225/499 (YES=384447 NO=3844470)
+[1/24] Loading triplets... Scanning masks 225/499 (YES=384447 NO=3844470)
+  Loading triplets... Scanning masks 250/499 (YES=418814 NO=4188140)
+[1/24] Loading triplets... Scanning masks 250/499 (YES=418814 NO=4188140)
+  Loading triplets... Scanning masks 275/499 (YES=463830 NO=4638300)
+[1/24] Loading triplets... Scanning masks 275/499 (YES=463830 NO=4638300)
+  Loading triplets... Scanning masks 300/499 (YES=507898 NO=5078980)
+[1/24] Loading triplets... Scanning masks 300/499 (YES=507898 NO=5078980)
+  Loading triplets... Scanning masks 325/499 (YES=547975 NO=5479750)
+[1/24] Loading triplets... Scanning masks 325/499 (YES=547975 NO=5479750)
+  Loading triplets... Scanning masks 350/499 (YES=590230 NO=5902300)
+[1/24] Loading triplets... Scanning masks 350/499 (YES=590230 NO=5902300)
+  Loading triplets... Scanning masks 375/499 (YES=641931 NO=6419310)
+[1/24] Loading triplets... Scanning masks 375/499 (YES=641931 NO=6419310)
+  Loading triplets... Scanning masks 400/499 (YES=684345 NO=6843450)
+[1/24] Loading triplets... Scanning masks 400/499 (YES=684345 NO=6843450)
+  Loading triplets... Scanning masks 425/499 (YES=726345 NO=7263450)
+[1/24] Loading triplets... Scanning masks 425/499 (YES=726345 NO=7263450)
+  Loading triplets... Scanning masks 450/499 (YES=771412 NO=7714120)
+[1/24] Loading triplets... Scanning masks 450/499 (YES=771412 NO=7714120)
+  Loading triplets... Scanning masks 475/499 (YES=815015 NO=8150150)
+[1/24] Loading triplets... Scanning masks 475/499 (YES=815015 NO=8150150)
+  Loading triplets... Scanning masks 499/499 (YES=853074 NO=8530740)
+[1/24] Loading triplets... Scanning masks 499/499 (YES=853074 NO=8530740)
+  Triplets: train=449 val=50 test=62 supervised_yes=853074 supervised_no=8530740
+  Training on CUDA preset=small encoder=mobilenet_v2 batch_size=8 epochs=20 patience=5 loss=focal
+[2/24] Training small assist epoch 1/20...
+  Epoch 01/20: train_loss=0.0448 val_loss=0.0347 val_iou=0.2831 val_dice=0.4404 val_acc=88.0%
+    best checkpoint updated at epoch 1: val_loss=0.0347 val_iou=0.2831 val_dice=0.4404
+[3/24] Training small assist epoch 2/20...
+  Epoch 02/20: train_loss=0.0256 val_loss=0.0206 val_iou=0.5085 val_dice=0.6732 val_acc=93.3%
+    best checkpoint updated at epoch 2: val_loss=0.0206 val_iou=0.5085 val_dice=0.6732
+[4/24] Training small assist epoch 3/20...
+  Epoch 03/20: train_loss=0.0199 val_loss=0.0173 val_iou=0.5585 val_dice=0.7147 val_acc=94.3%
+    best checkpoint updated at epoch 3: val_loss=0.0173 val_iou=0.5585 val_dice=0.7147
+[5/24] Training small assist epoch 4/20...
+  Epoch 04/20: train_loss=0.0172 val_loss=0.0149 val_iou=0.6155 val_dice=0.7586 val_acc=95.1%
+    best checkpoint updated at epoch 4: val_loss=0.0149 val_iou=0.6155 val_dice=0.7586
+[6/24] Training small assist epoch 5/20...
+  Epoch 05/20: train_loss=0.0159 val_loss=0.0145 val_iou=0.6104 val_dice=0.7541 val_acc=95.3%
+    best checkpoint updated at epoch 5: val_loss=0.0145 val_iou=0.6104 val_dice=0.7541
+[7/24] Training small assist epoch 6/20...
+  Epoch 06/20: train_loss=0.0151 val_loss=0.0132 val_iou=0.6393 val_dice=0.7764 val_acc=95.1%
+    best checkpoint updated at epoch 6: val_loss=0.0132 val_iou=0.6393 val_dice=0.7764
+[8/24] Training small assist epoch 7/20...
+  Epoch 07/20: train_loss=0.0141 val_loss=0.0128 val_iou=0.6460 val_dice=0.7809 val_acc=95.3%
+    best checkpoint updated at epoch 7: val_loss=0.0128 val_iou=0.6460 val_dice=0.7809
+[9/24] Training small assist epoch 8/20...
+  Epoch 08/20: train_loss=0.0129 val_loss=0.0118 val_iou=0.6759 val_dice=0.8032 val_acc=96.0%
+    best checkpoint updated at epoch 8: val_loss=0.0118 val_iou=0.6759 val_dice=0.8032
+[10/24] Training small assist epoch 9/20...
+  Epoch 09/20: train_loss=0.0125 val_loss=0.0115 val_iou=0.6781 val_dice=0.8051 val_acc=96.1%
+    best checkpoint updated at epoch 9: val_loss=0.0115 val_iou=0.6781 val_dice=0.8051
+[11/24] Training small assist epoch 10/20...
+  Epoch 10/20: train_loss=0.0121 val_loss=0.0113 val_iou=0.6694 val_dice=0.7989 val_acc=96.2%
+    best checkpoint updated at epoch 10: val_loss=0.0113 val_iou=0.6694 val_dice=0.7989
+[12/24] Training small assist epoch 11/20...
+  Epoch 11/20: train_loss=0.0117 val_loss=0.0111 val_iou=0.6748 val_dice=0.8043 val_acc=95.9%
+    best checkpoint updated at epoch 11: val_loss=0.0111 val_iou=0.6748 val_dice=0.8043
+[13/24] Training small assist epoch 12/20...
+  Epoch 12/20: train_loss=0.0113 val_loss=0.0107 val_iou=0.6887 val_dice=0.8124 val_acc=96.1%
+    best checkpoint updated at epoch 12: val_loss=0.0107 val_iou=0.6887 val_dice=0.8124
+[14/24] Training small assist epoch 13/20...
+  Epoch 13/20: train_loss=0.0109 val_loss=0.0101 val_iou=0.7029 val_dice=0.8231 val_acc=96.4%
+    best checkpoint updated at epoch 13: val_loss=0.0101 val_iou=0.7029 val_dice=0.8231
+[15/24] Training small assist epoch 14/20...
+  Epoch 14/20: train_loss=0.0103 val_loss=0.0100 val_iou=0.7059 val_dice=0.8257 val_acc=96.6%
+    best checkpoint updated at epoch 14: val_loss=0.0100 val_iou=0.7059 val_dice=0.8257
+[16/24] Training small assist epoch 15/20...
+  Epoch 15/20: train_loss=0.0099 val_loss=0.0101 val_iou=0.7007 val_dice=0.8220 val_acc=96.3%
+[17/24] Training small assist epoch 16/20...
+  Epoch 16/20: train_loss=0.0100 val_loss=0.0092 val_iou=0.7272 val_dice=0.8404 val_acc=96.7%
+    best checkpoint updated at epoch 16: val_loss=0.0092 val_iou=0.7272 val_dice=0.8404
+[18/24] Training small assist epoch 17/20...
+  Epoch 17/20: train_loss=0.0102 val_loss=0.0097 val_iou=0.7062 val_dice=0.8259 val_acc=96.3%
+[19/24] Training small assist epoch 18/20...
+  Epoch 18/20: train_loss=0.0108 val_loss=0.0095 val_iou=0.7226 val_dice=0.8369 val_acc=96.7%
+[20/24] Training small assist epoch 19/20...
+  Epoch 19/20: train_loss=0.0097 val_loss=0.0095 val_iou=0.7204 val_dice=0.8350 val_acc=96.7%
+[21/24] Training small assist epoch 20/20...
+  Epoch 20/20: train_loss=0.0099 val_loss=0.0092 val_iou=0.7219 val_dice=0.8363 val_acc=96.7%
+  Final test: loss=0.0196 iou=0.5773 dice=0.7311 acc=95.3%
+[24/24] U-Net retraining complete.
+Retraining complete. Model size=small. YES/NO=853074/8530740. Train/val=449/50. Best epoch=16. Val acc=96.7%. Val IoU=0.7272. Val Dice=0.8404. Test IoU=0.5773. Test Dice=0.7311
+Retraining finished. Per-image proposal caches will be rebuilt on demand when images are opened.
+Runtime device: NVIDIA GeForce RTX 4070 Ti SUPER
+Press Enter to close...
