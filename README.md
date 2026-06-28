@@ -1,4 +1,6 @@
-# Low-data Line Annotation Assistant for Roof/Structure Outline Tracing
+# Low-data Line Annotation Assistant
+
+Human-in-the-loop line annotation assistant for roof and structure outline tracing.
 
 Prototype desktop tool for low-data computer vision annotation.
 
@@ -15,6 +17,14 @@ Worth reviewing first: `editor_window.py`, `annotation_image_view.py`, `unet_sam
 This repository is a small case study in human-in-the-loop computer vision tooling.
 
 The project focuses on local, line-first annotation for roof-like and structure-outline tracing in large images. Instead of asking the user to paint masks from scratch, it captures sparse line edits, turns them into segmentation-style supervision, retrains locally, and reuses the model immediately inside the same review tool.
+
+## What To Look At In 60 Seconds
+
+- `editor_window.py`: main review workflow and proposal refresh behavior.
+- `annotation_image_view.py`: drawing and overlay interaction.
+- `unet_sample_slicer_service.py`: line edits to `rgb / target / ignore` triplets.
+- `unet_training_service.py`: local retraining and proposal-cache generation.
+- `cached_proposals.py`: cached red continuation hints used by the editor.
 
 ## Problem
 
@@ -41,6 +51,32 @@ This is a prototype and demo workflow, not a production-ready labeling platform.
 5. Retrain the local U-Net.
 6. Reopen images and let the tool rebuild proposal caches.
 7. Continue review with model-guided continuation points.
+
+## Pipeline Diagram
+
+```mermaid
+flowchart TD
+    A["Source image"] --> B["User draws roof / structure lines"]
+    B --> C["Save annotations as JSON"]
+
+    C --> D["Slice training samples"]
+    D --> E["RGB crop"]
+    D --> F["Target mask"]
+    D --> G["Ignore mask"]
+
+    E --> H["Local U-Net retraining"]
+    F --> H
+    G --> H
+
+    H --> I["Run inference on source image"]
+    I --> J["Build proposal cache"]
+    J --> K["Show red continuation hints in editor"]
+
+    K --> L["User accepts, rejects, or corrects hints"]
+    L --> C
+```
+
+The workflow forms a small human-in-the-loop loop: user annotations generate training samples, the local model produces new continuation hints, and the next annotation pass improves the dataset.
 
 ## Demo Screenshots
 
@@ -73,6 +109,10 @@ The same workflow exports `rgb / target / ignore` triplets, slices them into tra
 ```text
 .
 |-- README.md
+|-- pyproject.toml
+|-- requirements.txt
+|-- requirements-core.txt
+|-- requirements-ml.txt
 |-- run_editor.py
 |-- editor_window.py
 |-- annotation_image_view.py
@@ -83,10 +123,17 @@ The same workflow exports `rgb / target / ignore` triplets, slices them into tra
 |-- project_paths.py
 |-- docs/
 |   |-- architecture.md
+|   |-- evaluation_plan.md
+|   |-- limitations.md
+|   |-- pipeline.md
 |   `-- portfolio_note.md
+|-- examples/
+|   |-- sample_annotation.json
+|   |-- sample_proposal_cache_summary.json
+|   `-- sample_training_summary.json
 |-- IMPLEMENTATION.md
 |-- USECASES_FLOW.md
-`-- requirements.txt
+`-- tests/
 ```
 
 ## Key Files To Review
@@ -133,6 +180,8 @@ solar-data-temp/
   logs/
 ```
 
+Runtime artifacts are ignored by git through `.gitignore` to keep the repository focused on code and documentation.
+
 ## How To Run Locally
 
 1. Create and activate a Python 3.11 virtual environment.
@@ -145,8 +194,6 @@ Notes:
 - `PySide6`, `numpy`, and `Pillow` are required for the local editor workflow.
 - `torch`, `segmentation-models-pytorch`, and `albumentations` are only needed for export + retraining.
 - For GPU training, install the PyTorch build that matches your CUDA setup.
-
-Runtime artifacts are ignored by git through `.gitignore` to keep the repository focused on code and documentation.
 
 ## Current Limitations
 
@@ -164,11 +211,22 @@ Runtime artifacts are ignored by git through `.gitignore` to keep the repository
 - Cache-based proposal generation for interactive review.
 - Practical scoping of a local computer vision experiment into a small public case study.
 
+## What I Would Improve Next
+
+- Add a small reproducible sample dataset with fully synthetic images.
+- Add lightweight benchmark scripts for proposal acceptance and annotation-time reduction.
+- Add more test coverage around cache invalidation and export manifests.
+- Package the editor startup flow a bit more cleanly for first-time local runs.
+
+## Public Demo Boundaries
+
+This repository uses sanitized screenshots, no private data, no production code, and simplified local scripts.
+
+It is a standalone public demo focused on the workflow concept rather than a full deployment-ready annotation product.
+
 ## NDA-safe Note
 
 This is a standalone public demo with sanitized screenshots and self-contained code.
 
 It does not include private data, proprietary implementation details, or production system code.
-
-
 

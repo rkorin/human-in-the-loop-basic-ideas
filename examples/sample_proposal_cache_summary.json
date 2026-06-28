@@ -1,0 +1,9 @@
+{
+  "image": "rgb_001.tif",
+  "model_version": 5,
+  "candidate_count": 126,
+  "visible_candidate_count": 24,
+  "best_score": 0.91,
+  "contains_probability_map": true,
+  "notes": "Synthetic summary for portfolio review"
+}

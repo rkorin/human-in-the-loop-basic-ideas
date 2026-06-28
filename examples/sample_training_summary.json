@@ -1,0 +1,9 @@
+{
+  "model_size": "small",
+  "train_count": 48,
+  "val_count": 6,
+  "accuracy": 0.942,
+  "val_iou": 0.731,
+  "val_dice": 0.812,
+  "trained_at_utc": "2026-06-28T12:00:00Z"
+}

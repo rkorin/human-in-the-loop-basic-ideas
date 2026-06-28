@@ -85,11 +85,11 @@ MAX_PRESET = UnetSizePreset(
     stage_title="Stage 3: High-capacity model for larger curated datasets",
     intended_dataset="100-200 annotated images or an equivalently rich exported slide set",
     expected_slide_regime="Use when the dataset is large enough to justify more capacity and more expensive retraining.",
-    architecture_family="U-Net with heavy pretrained encoder",
+    architecture_family="High-capacity demo preset with pretrained encoder",
     encoder_strategy="EfficientNet-B4 encoder with U-Net decoder",
     pretrained_strategy="ImageNet-pretrained encoder, focal-loss segmentation training, augmentation enabled.",
     current_impl_notes="Highest-capacity preset. Strongest context, but also the slowest retrain and inference path.",
-    strengths="Best current option for larger curated datasets when extra capacity is worth the added cost.",
+    strengths="Best current option for a larger local experiment when extra capacity is worth the added cost.",
     risks="Expensive in VRAM and time; unnecessary for tiny datasets and easy to overkill early.",
     recommendation="Use only after the dataset is large enough that capacity becomes a benefit instead of overfitting pressure.",
     parameter_count=29300000,
@@ -144,4 +144,5 @@ class UnetSettingsService:
             json.dumps(asdict(safe_settings), indent=2),
             encoding="utf-8",
         )
+
 

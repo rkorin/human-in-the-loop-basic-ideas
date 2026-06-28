@@ -8,14 +8,10 @@ version = "0.1.0"
 description = "Prototype desktop tool for low-data roof and structure outline tracing with local U-Net retraining."
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [
-  { name = "Portfolio Demo" }
-]
 keywords = ["computer-vision", "annotation", "pyside6", "unet", "human-in-the-loop"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
-  "License :: Other/Proprietary License",
   "Operating System :: Microsoft :: Windows",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
