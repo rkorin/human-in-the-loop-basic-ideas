@@ -254,7 +254,7 @@ class UnetSampleSlicerService:
         slide_size: int,
         no_yes_ratio: int,
     ) -> np.ndarray:
-        # Reference-compatible semantics:
+        #  
         #   ignore=0   -> supervised / considered in loss
         #   ignore=255 -> ignored in loss
         ignore_mask = np.full((slide_size, slide_size), 255, dtype=np.uint8)
