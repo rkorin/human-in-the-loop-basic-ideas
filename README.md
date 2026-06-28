@@ -129,16 +129,6 @@ Train
 |-- unet_training_service.py
 |-- cached_proposals.py
 |-- project_paths.py
-|-- docs/
-|   |-- architecture.md
-|   |-- evaluation_plan.md
-|   |-- limitations.md
-|   |-- pipeline.md
-|   `-- portfolio_note.md
-|-- examples/
-|   |-- sample_annotation.json
-|   |-- sample_proposal_cache_summary.json
-|   `-- sample_training_summary.json
 |-- IMPLEMENTATION.md
 |-- USECASES_FLOW.md
 `-- tests/
