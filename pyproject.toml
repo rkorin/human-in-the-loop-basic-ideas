@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "low-data-line-annotation-assistant"
+version = "0.1.0"
+description = "Prototype desktop tool for low-data roof and structure outline tracing with local U-Net retraining."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Portfolio Demo" }
+]
+keywords = ["computer-vision", "annotation", "pyside6", "unet", "human-in-the-loop"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "License :: Other/Proprietary License",
+  "Operating System :: Microsoft :: Windows",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "PySide6",
+  "numpy",
+  "Pillow",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch",
+  "segmentation-models-pytorch",
+  "albumentations",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

@@ -1,85 +1,174 @@
-# Preface
+# Low-data Line Annotation Assistant for Roof/Structure Outline Tracing
 
-This project is not meant to be a finished product. It is a compact demonstration of ideas for building surprisingly capable models with very little annotation.
+Prototype desktop tool for low-data computer vision annotation.
 
-It is also not a copy of my current production-style project. No code, modules, or legacy implementation details were reused from that codebase. Everything here was written from scratch for this standalone mini-project.
+It helps a user trace roof or structure outlines with line segments instead of dense masks, converts those edits into `rgb / target / ignore` training triplets, retrains a local U-Net, and brings the updated model back into the editor as ranked continuation hints.
 
-Some of the ideas are intentionally simplified versions of patterns I use in a real project, but the implementation in this repository is independent and purpose-built for a small, easy-to-understand demo.
+Why it is useful: the first helpful model can appear after a small amount of manual work, which makes the next annotation pass faster without waiting for a large labeled dataset.
 
-The core idea is that the annotation tool itself is retrained in a loop and gradually becomes more useful. In practice, this means a user can build a strong model relatively quickly instead of spending time on large-scale manual labeling from the start.
+What the screenshots show: the editor UI, line-based tracing, red proposal points suggested by the current model, and the export + retraining flow that refreshes those suggestions.
 
-Just as important, the user can see the model's real usefulness interactively inside the editor. That is often more valuable than isolated ML metrics: if the model already helps in practice and makes few mistakes, it may already be good enough, and there is no reason to waste effort annotating thousands of additional images.
+Worth reviewing first: `editor_window.py`, `annotation_image_view.py`, `unet_sample_slicer_service.py`, `unet_training_service.py`, and `cached_proposals.py`.
 
-# Human-in-the-Loop Basic Ideas
+## Overview
 
-This project explores a line-first annotation workflow for computer vision review, where a lightweight local model learns from previous edits and helps with the next pass.
+This repository is a small case study in human-in-the-loop computer vision tooling.
 
-Instead of drawing full masks by hand, the user saves line annotations, exports them into `rgb / target / ignore` training triplets, retrains a local U-Net, and brings the model back into the same editor as ranked next-point suggestions.
+The project focuses on local, line-first annotation for roof-like and structure-outline tracing in large images. Instead of asking the user to paint masks from scratch, it captures sparse line edits, turns them into segmentation-style supervision, retrains locally, and reuses the model immediately inside the same review tool.
 
-## Why It Is Interesting
+## Problem
 
-Many annotation tools rely on masks, polygons, or dense manual tracing. This project explores a lighter loop:
+Manual contour tracing is slow, repetitive, and expensive when the dataset is still small.
 
-- the user saves line segments instead of full masks
-- the system converts those lines into `rgb / target / ignore` triplets
-- a local U-Net learns from those triplets and proposes likely next points
-- the next review pass becomes faster because the model starts offering useful continuations
+In early annotation rounds, teams often have too little labeled data to justify a full training pipeline, but too much manual work to stay efficient. This demo explores a middle ground: make each annotation pass produce usable training data, then use the updated model to reduce the cost of the next pass.
 
-The value is the loop itself: minimal supervision, quick retraining, and immediate interactive feedback in the same tool.
+## Core Idea
 
-## What The Editor Does
+- Save line segments and ignore points as the annotation source of truth.
+- Convert saved edits into `rgb / target / ignore` training triplets.
+- Retrain a local U-Net with staged presets: `small`, `medium`, `max`.
+- Reopen the same images and show ranked red continuation hints from the updated model.
+- Repeat until the annotation loop becomes faster and more useful.
 
-- loads `rgb_*.tif` source images
-- stores line annotations and ignore points per image
-- shows ranked red proposal points when a trained model is available
-- rebuilds stale proposal caches automatically when the model changes
-- exports line-based supervision into train/test triplets
-- retrains one of three staged U-Net presets: `small`, `medium`, `max`
-
-## Demo Snapshots
-
-Tracing sequence in the editor:
-
-Step 1. Start from the current image and place the first line segments.
-
-![Tracing step 1](assets/readme/trace-step-1.png)
-
-Step 2. Continue the contour with model-guided suggestions and interactive corrections.
-
-![Tracing step 2](assets/readme/trace-step-2.png)
-
-Step 3. Refine the shape while the editor keeps the next suggestion focused on the current tracing path.
-
-![Tracing step 3](assets/readme/trace-step-3.png)
-
-Step 4. Finish the tracing pass with a cleaner contour and less manual searching for the next point.
-
-![Tracing step 4](assets/readme/trace-step-4.png)
-
-Slicing and training:
-
-The same workflow exports `rgb / target / ignore` triplets, slices them into training crops, and retrains the local U-Net in one console flow.
-
-![Training and slicing](assets/readme/training-slicing.png)
+This is a prototype and demo workflow, not a production-ready labeling platform.
 
 ## Workflow
 
-1. Open an image and draw line segments around the structure of interest.
-2. Add blue ignore points where the model should not learn from ambiguous background.
-3. Mark annotated images as done and export training triplets.
-4. Retrain the local U-Net from exported `rgb / target / ignore` crops.
-5. Reopen images and let the editor rebuild proposal caches from the new model.
-6. Accept useful red proposal points into the next annotation chain and repeat.
-  
-## Data And Public Release Notes
+1. Open a source image in the local PySide6 editor.
+2. Trace the target structure with line segments.
+3. Add ignore points in ambiguous areas.
+4. Export annotations into `rgb / target / ignore` crops.
+5. Retrain the local U-Net.
+6. Reopen images and let the tool rebuild proposal caches.
+7. Continue review with model-guided continuation points.
 
-- This repository does not assume private services or remote APIs.
-- Source images are expected locally and may be excluded from the public repo depending on dataset rights and licensing.
-- Generated training triplets, proposal caches, and trained weights are runtime artifacts and do not need to be versioned.
-- README screenshots are included as lightweight visual proof of the interactive workflow.
+## Demo Screenshots
+
+Tracing sequence in the editor:
+
+Step 1. Start the contour with the first line segments.
+
+![Tracing step 1](assets/readme/trace-step-1.png)
+
+Step 2. Continue the shape with model-guided suggestions and manual corrections.
+
+![Tracing step 2](assets/readme/trace-step-2.png)
+
+Step 3. Refine the contour while the editor keeps ranking the next likely continuation points.
+
+![Tracing step 3](assets/readme/trace-step-3.png)
+
+Step 4. Finish the tracing pass with fewer manual search steps.
+
+![Tracing step 4](assets/readme/trace-step-4.png)
+
+Export and retraining flow:
+
+The same workflow exports `rgb / target / ignore` triplets, slices them into training crops, and retrains the local U-Net.
+
+![Training and slicing](assets/readme/training-slicing.png)
+
+## Repository Structure
+
+```text
+.
+|-- README.md
+|-- run_editor.py
+|-- editor_window.py
+|-- annotation_image_view.py
+|-- annotation_metadata_service.py
+|-- unet_sample_slicer_service.py
+|-- unet_training_service.py
+|-- cached_proposals.py
+|-- project_paths.py
+|-- docs/
+|   |-- architecture.md
+|   `-- portfolio_note.md
+|-- IMPLEMENTATION.md
+|-- USECASES_FLOW.md
+`-- requirements.txt
+```
+
+## Key Files To Review
+
+- `editor_window.py`: main desktop workflow, image list, model-assisted review loop, and proposal-cache refresh behavior.
+- `annotation_image_view.py`: drawing, input handling, overlay rendering, and interaction feedback.
+- `unet_sample_slicer_service.py`: conversion from saved line annotations into `rgb / target / ignore` training crops.
+- `unet_training_service.py`: training loop, dataset loading, inference, and proposal-cache generation.
+- `cached_proposals.py`: cache loading, candidate storage, and visible-point preparation for the UI.
+
+Additional references:
+
+- `IMPLEMENTATION.md`: deeper implementation notes.
+- `USECASES_FLOW.md`: step-by-step user workflow.
+- `docs/architecture.md`: concise architecture summary for portfolio review.
+
+## Expected Input Data
+
+Source images are expected as `rgb_*.tif` files placed under `solar-data/`:
+
+```text
+solar-data/
+  rgb_001.tif
+  rgb_002.tif
+  ...
+```
+
+Generated artifacts are written to `solar-data-temp/` during local use:
+
+```text
+solar-data-temp/
+  annotations/
+    *.annotation.json
+    *.proposal-cache.npz
+  unet/
+    line_assist_unet.pt
+    training_summary.json
+    settings.json
+  unet-slides/
+    train/
+    test/
+    unet_export_manifest.json
+  status/
+  logs/
+```
+
+## How To Run Locally
+
+1. Create and activate a Python 3.11 virtual environment.
+2. Install dependencies with `pip install -r requirements.txt`.
+3. Place local `rgb_*.tif` source images in `solar-data/`.
+4. Start the editor with `python run_editor.py`.
+
+Notes:
+
+- `PySide6`, `numpy`, and `Pillow` are required for the local editor workflow.
+- `torch`, `segmentation-models-pytorch`, and `albumentations` are only needed for export + retraining.
+- For GPU training, install the PyTorch build that matches your CUDA setup.
+
+Runtime artifacts are ignored by git through `.gitignore` to keep the repository focused on code and documentation.
 
 ## Current Limitations
 
-- The project is optimized for a local Windows workflow.
-- The training loop assumes a user-managed Python environment with ML dependencies installed.
-- The workflow is line-first by design; it is not a general-purpose polygon annotation suite.
+- Optimized for a local Windows workflow.
+- Image discovery currently targets `rgb_*.tif` files.
+- The workflow is line-first and point-guided, not a full polygon annotation suite.
+- Training dependencies are heavier than the editor-only workflow.
+- This repository is a prototype case study, not a finished product.
+
+## What This Demonstrates
+
+- Desktop tooling for human-in-the-loop annotation.
+- Converting sparse annotation edits into trainable CV supervision.
+- Integrating retraining into the same operator workflow instead of separating labeling and model iteration.
+- Cache-based proposal generation for interactive review.
+- Practical scoping of a local computer vision experiment into a small public case study.
+
+## NDA-safe Note
+
+This is a standalone public demo with sanitized screenshots and self-contained code.
+
+It does not include private data, proprietary implementation details, or production system code.
+
+
+

@@ -1,0 +1,9 @@
+# Core editor dependencies
+PySide6
+numpy
+Pillow
+
+# Optional ML dependencies for export + retraining
+torch
+segmentation-models-pytorch
+albumentations
