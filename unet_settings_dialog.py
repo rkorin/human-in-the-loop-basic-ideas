@@ -94,7 +94,7 @@ class UnetSettingsDialog(QDialog):
         content_row.addWidget(info_group, 1)
         layout.addLayout(content_row, 1)
 
-        self.output_label = QLabel(f"Export root: {ProjectPaths.unet_slides_dir()}")
+        self.output_label = QLabel(f" ")
         self.output_label.setWordWrap(True)
         layout.addWidget(self.output_label)
 
@@ -127,7 +127,7 @@ class UnetSettingsDialog(QDialog):
         self.train_percent_input.setValue(int(settings.train_percent))
         self.separate_test_checkbox.setChecked(bool(settings.separate_test))
         self._refresh_preset_panel()
-        self.output_label.setText(f"Export root: {ProjectPaths.unet_slides_dir()}")
+        self.output_label.setText(f" ")
         self.retrain_button.setText("Export + Retrain U-Net")
 
     def _collect_settings(self) -> UnetSlicerSettings:
